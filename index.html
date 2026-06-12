@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Danie Brink — CV</title>
+<!--
+  Self-contained CV site. No build step, no dependencies.
+  EDIT CONTACT DETAILS: search for "EDIT:" below.
+  To export a PDF: open in a browser and Print → Save as PDF (A4, margins: default, background graphics ON).
+  To publish: push to your GitHub repo and enable GitHub Pages (root), or import the repo into Vercel.
+-->
+<style>
+  :root{
+    --ink:#1f2933;
+    --muted:#5b6b7b;
+    --accent:#0f5c5c;       /* deep teal */
+    --accent-soft:#e6f0ef;
+    --line:#dfe5e8;
+    --bg:#f4f6f7;
+    --page:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.5;
+    font-size:14px;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    max-width:880px;
+    margin:24px auto;
+    background:var(--page);
+    box-shadow:0 4px 24px rgba(0,0,0,.08);
+  }
+  /* Header */
+  header.masthead{
+    background:var(--accent);
+    color:#fff;
+    padding:34px 44px 30px;
+  }
+  header.masthead h1{
+    margin:0;
+    font-size:34px;
+    font-weight:700;
+    letter-spacing:.3px;
+  }
+  header.masthead .role{
+    margin:6px 0 0;
+    font-size:15.5px;
+    font-weight:500;
+    color:#cfe6e4;
+  }
+  header.masthead .tagline{
+    margin:12px 0 0;
+    font-size:12.5px;
+    color:#bcdcd9;
+    font-weight:400;
+  }
+  .contact{
+    margin-top:18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    font-size:12.5px;
+    color:#eaf5f4;
+  }
+  .contact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);}
+  .open-to{
+    margin-top:16px;
+    display:inline-block;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    color:#fff;
+  }
+  /* Body */
+  .body{padding:30px 44px 40px;}
+  section{margin-bottom:26px;}
+  h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    color:var(--accent);
+    margin:0 0 12px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--accent-soft);
+  }
+  p.profile{margin:0;color:var(--ink);}
+  /* Expertise pills */
+  .pills{display:flex;flex-wrap:wrap;gap:7px;}
+  .pill{
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:11.5px;
+    font-weight:600;
+    padding:5px 11px;
+    border-radius:5px;
+  }
+  /* Achievements */
+  ul.wins{list-style:none;margin:0;padding:0;}
+  ul.wins li{
+    position:relative;
+    padding:7px 0 7px 26px;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  ul.wins li:last-child{border-bottom:none;}
+  ul.wins li::before{
+    content:"▸";
+    position:absolute;left:4px;top:7px;
+    color:var(--accent);font-weight:700;
+  }
+  strong{color:var(--ink);}
+  ul.wins strong{color:var(--accent);}
+  /* Roles */
+  .role-block{margin-bottom:20px;page-break-inside:avoid;}
+  .role-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;}
+  .role-head .org{font-size:15.5px;font-weight:700;color:var(--ink);}
+  .role-head .dates{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:600;}
+  .role-title{font-size:13.5px;font-weight:600;color:var(--accent);margin:2px 0 1px;}
+  .role-director{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 3px;}
+  .role-desc{font-size:12px;color:var(--muted);font-style:italic;margin:0 0 8px;}
+  .role-lead{margin:0 0 8px;font-size:13px;}
+  .role-block ul{margin:0;padding-left:18px;}
+  .role-block ul li{margin-bottom:5px;font-size:13px;}
+  .sub{color:var(--accent);font-weight:700;}
+  /* Earlier / two-col footer sections */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;}
+  .compact li{font-size:12.5px;margin-bottom:5px;}
+  .compact ul{margin:0;padding-left:18px;}
+  .meta-label{font-weight:700;color:var(--ink);font-size:12.5px;margin:10px 0 4px;}
+  .tools{font-size:12px;color:var(--muted);}
+  footer.note{font-size:11.5px;color:var(--muted);font-style:italic;padding-top:6px;border-top:1px solid var(--line);}
+  /* Print */
+  @media print{
+    body{background:#fff;font-size:11.5px;}
+    .page{margin:0;max-width:none;box-shadow:none;}
+    header.masthead{padding:24px 30px 20px;}
+    header.masthead h1{font-size:28px;}
+    .body{padding:22px 30px 26px;}
+    section{margin-bottom:18px;}
+    .role-block{page-break-inside:avoid;}
+    a{color:inherit;}
+    @page{size:A4;margin:12mm;}
+  }
+  @media (max-width:620px){
+    .grid2{grid-template-columns:1fr;}
+    .body,header.masthead{padding-left:22px;padding-right:22px;}
+    header.masthead h1{font-size:27px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <h1>Danie Brink</h1>
+    <p class="role">Senior Operations, Transformation &amp; General Management Executive — FMCG, Food &amp; Beverage Manufacturing</p>
+    <p class="tagline">Group Business Transformation · Continuous Improvement · Operational Excellence&nbsp;&nbsp;|&nbsp;&nbsp;Multi-site ANZ &amp; Africa&nbsp;&nbsp;|&nbsp;&nbsp;P&amp;L to NZD 1.5bn&nbsp;&nbsp;|&nbsp;&nbsp;Board Director</p>
+    <div class="contact">
+      <!-- EDIT: contact details -->
+      <span>📍 Auckland, New Zealand</span>
+      <span>📧 <a href="mailto:1danie.brink@gmail.com">1danie.brink@gmail.com</a></span>
+      <span>📱 +64 21 270 3396</span>
+      <span>🔗 <a href="https://www.linkedin.com/in/danie-brink-14846446/">linkedin.com/in/danie-brink-14846446</a></span>
+    </div>
+    <span class="open-to">Open to: General Manager · Operations Director · Transformation roles — FMCG, Food &amp; Beverage, ANZ</span>
+  </header>
+
+  <div class="body">
+
+    <section>
+      <h2>Executive Profile</h2>
+      <p class="profile">General management and business-transformation executive with 30+ years across food, beverage, dairy, logistics and manufacturing in New Zealand, Australia and Africa. Mechanical engineer and MBA who has carried full P&amp;L ownership of businesses up to NZD&nbsp;1.5bn and now leads continuous improvement and performance transformation across a multi-billion-dollar group of subsidiaries. Repeatedly turns loss-making and underperforming operations into profitable, high-performing businesses through KPI-driven performance management, Lean, Business Intelligence (Power BI), disciplined management routines and strong leadership coaching — combining deep operational credibility with modern, data-led decision-making and board-level governance.</p>
+    </section>
+
+    <section>
+      <h2>Core Expertise</h2>
+      <div class="pills">
+        <span class="pill">Business Transformation</span>
+        <span class="pill">P&amp;L Leadership</span>
+        <span class="pill">Continuous Improvement / Lean</span>
+        <span class="pill">Operational Excellence</span>
+        <span class="pill">Business Intelligence (Power BI)</span>
+        <span class="pill">KPI &amp; Performance Management</span>
+        <span class="pill">Change Management</span>
+        <span class="pill">Multi-site Manufacturing</span>
+        <span class="pill">Capital Projects (to $285m)</span>
+        <span class="pill">Cost &amp; Margin Modelling</span>
+        <span class="pill">Food Safety · GMP · HACCP · ISO</span>
+        <span class="pill">Board Directorship</span>
+        <span class="pill">Leadership Coaching</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Career Achievements</h2>
+      <ul class="wins">
+        <li><strong>Turned a loss-making logistics business profitable</strong> (Hall's) by implementing a group-first Power BI performance platform, new KPIs and leadership coaching</li>
+        <li><strong>3× volume growth</strong> at Nature's Flame post-acquisition through performance transformation, management routines and team redesign — appointed <strong>Director</strong> as a result</li>
+        <li><strong>Second 5&nbsp;MW solar farm now in construction</strong>, guided by an electricity-market analysis and BI toolset built to direct negotiation and investment</li>
+        <li><strong>+35% capacity</strong> unlocked from existing dairy facilities and a <strong>$285m capital programme</strong> delivered (Open Country Dairy)</li>
+        <li><strong>32× first-year ROI</strong> on an incentive scheme; <strong>+23% productivity</strong> in 18 months at Coca-Cola Amatil</li>
+        <li><strong>~40% restructure</strong> of GSF Fresh Australia into a focused QSR business, driving a dramatic financial turnaround</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="role-block">
+        <div class="role-head">
+          <span class="org">Talley's Group Ltd — Auckland, NZ</span>
+          <span class="dates">04/2021 – Present</span>
+        </div>
+        <div class="role-title">General Manager, Continuous Improvement (Group)</div>
+        <div class="role-director">Director, Nature's Flame</div>
+        <div class="role-desc">Holding company overseeing AFFCO, Talley's Ltd, Hall's Refrigerated Logistics, Nature's Flame, Open Country Dairy and Season's Best</div>
+        <p class="role-lead">Lead business transformation across the Group, owning major performance-transformation projects and embedding data-led operational excellence in newly acquired and spun-off businesses.</p>
+        <ul>
+          <li><span class="sub">Hall's Refrigerated Logistics</span> — appointed BI &amp; Operations Executive post-acquisition; implemented an end-to-end Power BI performance platform (KPI design, business-leader engagement and coaching, senior-team mentoring) that <strong>turned a loss-making business profitable</strong></li>
+          <li><span class="sub">Nature's Flame</span> — led the performance transition: built a robust performance-management platform with new KPIs, introduced action-focused daily/weekly management routines and executed significant team change; business now produces <strong>3× the volume</strong> held at acquisition. <strong>Appointed Director</strong>, and developed an electricity-market analysis and BI toolset guiding negotiation and investment — directly enabling a <strong>second 5&nbsp;MW solar farm</strong>, now in construction</li>
+          <li><span class="sub">Season's Best (frozen vegetables)</span> — operational and BI lead for the establishment of this Talley's Ltd spin-off; built extensive KPI and reporting tools and management routines for deliberate, calculated change. Plant has already set <strong>output records</strong> and is mid significant staffing redesign</li>
+          <li>Drive cost-model development and margin-improvement guidance across Group businesses</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-head">
+          <span class="org">Golden State Foods (GSF Fresh) — Auckland, NZ</span>
+          <span class="dates">01/2019 – 03/2021</span>
+        </div>
+        <div class="role-title">General Manager, Australia &amp; New Zealand</div>
+        <div class="role-desc">Largest McDonald's fresh-produce provider in ANZ; ~185 staff, ~NZD 75m turnover, 12,000 mT output</div>
+        <ul>
+          <li>Held full P&amp;L responsibility for the entire ANZ fresh-produce business, reporting to the Group President; 9 direct reports</li>
+          <li>Restructured GSF Fresh Australia — exited retail, reduced headcount ~40% and rebuilt around a QSR-centric model, driving a dramatic financial turnaround</li>
+          <li>Rationalised an unprofitable SKU portfolio and renegotiated pricing and product costs, returning the NZ business to substantial profitability</li>
+          <li>Spearheaded retail NPD for first-to-market products from the Auckland plant; drove GMP and occupational-safety gains</li>
+          <li><em>Delivered record financial performance across both businesses in 2020</em></li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-head">
+          <span class="org">Open Country Dairy — Auckland, NZ</span>
+          <span class="dates">08/2010 – 12/2018</span>
+        </div>
+        <div class="role-title">General Manager Operations</div>
+        <div class="role-desc">Second-largest dairy processor in NZ; 4 plants, ~275 staff, ~NZD 1.5bn turnover, 350,000 mT output</div>
+        <ul>
+          <li>Owned all operational functions across four manufacturing plants including capital projects; 6 direct reports, 220 permanent staff</li>
+          <li>Delivered <strong>+35% additional capacity</strong> from existing facilities, and led a <strong>$285m capital programme</strong> — three new 10T/hr spray dryers and a greenfield facility, plus scoping a ~$210m cheese plant</li>
+          <li>Achieved multi-million-dollar conversion-cost savings via a KPI-led efficiency drive; turned around product quality with major reductions in complaints and reject stock</li>
+          <li>Launched an incentive scheme returning <strong>32× ROI in year one</strong>; introduced succession planning delivering multiple internal promotions</li>
+          <li>Achieved ACC accreditation and embedded world-class OHS and disaster-recovery processes</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-head">
+          <span class="org">Coca-Cola Amatil — Auckland, NZ</span>
+          <span class="dates">12/2008 – 07/2010</span>
+        </div>
+        <div class="role-title">Factory Manager, Auckland CSD Plant</div>
+        <div class="role-desc">Largest soft-drink bottler in the Pacific; 5 lines, ~120 staff, plant = 70% of Amatil's NZD 550m national turnover, 42m unit-cases p.a.</div>
+        <ul>
+          <li>Lifted productivity <strong>+23% in 18 months (peaking at +31%)</strong> and cut plant conversion cost <strong>10%</strong></li>
+          <li>Reduced customer complaints 9%; passed ISO 9001/22000 audit (2009); rolled out 5S / GMP improvements</li>
+          <li>Designed an all-levels KPI communication tool and achieved the plant's best-ever employee engagement score (2009)</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-head">
+          <span class="org">National Brands Ltd (Anglovaal) — Johannesburg, SA</span>
+          <span class="dates">08/2007 – 11/2008</span>
+        </div>
+        <div class="role-title">General Manager, Isando Coffee &amp; Creamer Plant</div>
+        <div class="role-desc">2nd-largest instant-coffee plant in Sub-Saharan Africa; 360 staff, ZAR 650m turnover</div>
+        <ul>
+          <li>Full site P&amp;L (HR, Finance, R&amp;D, Production, Quality, Engineering, Logistics, CI); 9 direct reports</li>
+          <li>Beat the cost/kg stretch budget — volume +5%, cost −4.5%; profitability <strong>10% above budget</strong></li>
+          <li>Improved labour efficiency 10%, cut customer complaints 15%, achieved a 97% corporate risk-management audit; led ZAR 38m CAPEX</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Earlier Career</h2>
+      <div class="compact">
+        <ul>
+          <li><strong>Operations Manager</strong>, Coca-Cola Sabco — Chimoio, Mozambique · 07/2005 – 07/2007</li>
+          <li><strong>Production Manager</strong>, Castellano-Beltrame — East London, SA · 09/2003 – 06/2005</li>
+          <li><strong>Factory Manager</strong>, Wooltextile — Standerton, SA · 05/1995 – 08/2003</li>
+          <li><strong>Design Engineer</strong>, Nissan SA — Pretoria, SA · 01/1994 – 04/1995</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education &amp; Credentials</h2>
+      <div class="grid2">
+        <div class="compact">
+          <ul>
+            <li><strong>MBA</strong> — Potchefstroom University, 2006</li>
+            <li><strong>National Diploma, Mechanical Engineering</strong> <em>(Cum Laude)</em> — Cape Peninsula University, 1994</li>
+            <li>NZ Citizen (PR Aug 2009; qualifications NZQA-verified)</li>
+          </ul>
+        </div>
+        <div class="compact">
+          <div class="meta-label">Executive &amp; Professional Development</div>
+          <ul>
+            <li>Company Directors' Course (5-day) — Institute of Directors NZ</li>
+            <li>LEAN Engagement — University of Auckland Business School (2016)</li>
+            <li>Dairy Technology Certificate — NZITO (2013)</li>
+            <li>E&amp;Y Executive Leadership — Darden Business School (2012)</li>
+            <li>Executive Leadership — University of Pretoria Business School (2007)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="meta-label">Systems &amp; Tools</div>
+      <p class="tools">Power BI · SAP · Navision · QlikView · MEX · Visio · Microsoft Office (advanced)</p>
+    </section>
+
+    <footer class="note">References available on request.</footer>
+
+  </div>
+</div>
+</body>
+</html>
